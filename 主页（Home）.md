@@ -15,7 +15,7 @@ Some things to always keep in mind:
 2. 过去较久食用的食物对你的多样性分数影响较小。（Foods eaten further into the past will have less of an effect on your diversity.）
     - One effect of this is that even if you have had a very diverse diet in the past, if your more recent diet is not as diverse, your diversity score will be penalized. This also means that when choosing what to eat, it is always better to eat the food you've eaten the *least recently*. You can use the Food Book to get more information about what foods you have eaten in the past. 
 
-    - 这个设定有一个影响，如果你的饮食最近不那么多样化了，即使过去非常多样化，你的多样性分数也会受到影响。这也意味着在选择吃什么时，最好吃*最近*吃过的食物。你可以使用食物手册获取更多有关过去吃过哪些食物的信息。
+    - 这个设定有一个影响，如果你的饮食最近不那么多样化了，即使过去非常多样化，你的多样性分数也会受到影响。这也意味着在选择吃什么时，最好吃*最近（错误：应为“最不近”，也就是最早，当然是在食物队列中最早的）*吃过的食物。你可以使用食物手册获取更多有关过去吃过哪些食物的信息。
 
 3. 更改 `queueSize` 配置选项时，请确保同时更新 `endDecay` 项。（If you change the `queueSize` config option, make sure you update the `endDecay` option as well.）
 
