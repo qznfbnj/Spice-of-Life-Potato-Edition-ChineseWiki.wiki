@@ -42,7 +42,7 @@ By default, this is just a linear function that starts at 1 for the most recent 
 
 Again, this means that food diversity has **diminishing returns**. For example, say the queue size was 10. Say you eat three unique foods in a row, A, B, and C. A will add 1.0 to your diversity score, but B will only add a net of 0.9. This is because adding B will move A down in the food queue 1 slot, so the time penalty applied on A is 0.9. Thus, A's diversity contribution decreased 0.1 points from 1.0 to 0.9. Thus, the net increase from eating B is only 1.0 - 0.1 = 0.9, for a total diversity score of 1.9. Next, when you eat C, it will move both A and B down the queue. A will contribute 0.8, B will contribute 0.9, and C will contribute 1.0, for a total score of 2.7. This means that the marginal change in diversity from C is only 0.7. **Keep this in mind when defining custom benefit thresholds! High thresholds will be harder to reach because of diminishing returns!!**
 
-同样，这意味着食物多样性具有**边际收益递减**。举个例子，假设队列大小为 10，你连续食用了三种独特的食物：A、B、C。A 会增加 1.0 的多样性分数，但 B 只净增加 0.9。这是因为添加 B 会使食物队列中的 A 移动 1 位，因此对 A 应用的时间惩罚为 0.9。因此，A 贡献的多样性分数降低了 0.1 分，从 1.0 变为 0.9。因此，食用 B 的净增加仅为 1.0 - 0.1 = 0.9，多样性分数总和为 1.9。接下来，当你食用 C 时，它会将队列中的 A 和 B 都移动 1 位。A贡献 0.8，B贡献 0.9，C贡献 1.0，分数总和为 2.7。 这意味着 C 的多样性分数的边际变动仅为 0.7。**定义自定义收益阈值时请牢记这一点！由于边际收益递减的存在，高阈值将更难达到！！**
+同样，这意味着食物多样性具有**边际收益递减**。举个例子，假设队列大小为 10，你连续食用了三种独特的食物：A、B、C。A 会增加 1.0 的多样性分数，但 B 只净增加 0.9。这是因为添加 B 会使食物队列中的 A 移动 1 位，因此对 A 应用的时间惩罚为 0.9。因此，A 贡献的多样性分数降低了 0.1 分，从 1.0 变为 0.9。因此，食用 B 的净增加仅为 1.0 - 0.1 = 0.9，多样性分数总和为 1.9。接下来，当你食用 C 时，它会将队列中的 A 和 B 都移动 1 位。A贡献 0.8，B贡献 0.9，C贡献 1.0，分数总和为 2.7。 这意味着 C 的多样性分数的边际变动仅为 0.7。**定义自定义增益阈值时请牢记这一点！由于边际收益递减的存在，高阈值将更难达到！！**
 
 However, the config file offers config options for `**minContribution**`, `**startDecay**`, and `**endDecay**`, which make the penalty function look like this:
 
@@ -70,7 +70,7 @@ All that info is great and all, but how do you decide on what values you want?
 
 Basically, changing the time penalty function allows you to control for the **effect of diminishing returns**. The steeper your penalty function is, the greater the effect of diminishing returns. The greater the diminishing returns, you need to eat relatively more types of foods to get to higher diversity levels. If you are a modpack maker, you can go and tweak everything to your heart's content. But if you just want some quick settings I recommend, here's some premade configuration suggestions (not necessarily mutually exclusive):
 
-总的来说，修改时间惩罚函数可以让你控制**边际收益递减的影响**。惩罚函数越陡峭，收益递减的影响就越大。边际收益递减越大，你就需要吃越多种类的食物才能达到更高的多样性分数。如果你是整合包作者，那你可以根据自己的喜好调整所有内容。但如果你只是想要一些我推荐的快速设置，这里有一些预制的配置建议（不一定相互排斥）：
+总的来说，修改时间惩罚函数可以让你控制**边际收益递减的影响**。惩罚函数越陡峭，边际收益递减的影响就越大。边际收益递减影响越大，你就需要吃越多种类的食物才能达到更高的多样性分数。如果你是整合包作者，那你可以根据自己的喜好调整所有内容。但如果你只是想要一些我推荐的快速设置，这里有一些预制的配置建议（不一定相互排斥）：
 
 1. Set `**queueSize** = X` and `**endDecay** = X`, where `X` is the total number of foods in your modpack.
 
@@ -86,7 +86,7 @@ Basically, changing the time penalty function allows you to control for the **ef
 
 - This basically eliminates diminishing returns by getting rid of the time penalty. Enable this if you want every single unique food you eat to boost your diversity by the same amount always. This makes creating custom benefit thresholds very easy. However, one side effect is that it can take a long time for diversity to decrease once you stop diversifying and start eating the same foods again.
 
-- 这项总的来说通过避免时间惩罚消除了收益递减。如果你希望食用的每种食物始终以相同的量增加多样性分数，可以启用此功能。这使得创建自定义收益阈值变得非常容易。然而，一个副作用是当你停止多样化饮食并再次开始食用同种食物时，多样性分数可能需要很长时间才能减少。
+- 这项总的来说通过避免时间惩罚消除了边际收益递减。如果你希望食用的每种食物始终以相同的量增加多样性分数，可以启用此功能。这使得创建自定义增益阈值变得非常容易。然而，一个副作用是当你停止多样化饮食并再次开始食用同种食物时，多样性分数可能需要很长时间才能减少。
 
 # 负面影响（Negative Effects）
 
@@ -96,4 +96,4 @@ It is possible to add penalties for low food diversity by adding negative attrib
 
 Note that players start with 0 food diversity, so if you add a negative potion effect at a threshold of 0, players will get that effect instantly upon creating a new world. To stop effects from kicking in immediately, modify the `**minFoodsToActivate**` config option, which will make it so that the player needs to eat `**minFoodsToActivate**` times before *any* benefit activates, regardless of diversity. 
 
-请注意，玩家的初始食物多样性分数为 0，因此如果你为 0 的阈值添加负面状态效果，玩家将在创建新世界时立即获得该效果。要阻止效果立即生效，请修改 `**minFoodsToActivate**` 配置选项，这将使玩家激活*任何*福利前需要进食 `**minFoodsToActivate**` 次，不管多样性分数是多少。
+请注意，玩家的初始食物多样性分数为 0，因此如果你为 0 的阈值添加负面状态效果，玩家将在创建新世界时立即获得该效果。要阻止效果立即生效，请修改 `**minFoodsToActivate**` 配置选项，这将使玩家激活*任何*增益前需要进食 `**minFoodsToActivate**` 次，不管多样性分数是多少。
